@@ -45,7 +45,7 @@ from kyber_kem import kyber_keygen, kyber_encrypt_payload, kyber_decrypt_payload
 # ------------------------------------------------------------------ #
 
 app = Flask(__name__)
-CORS(app, origins=["http://localhost:5173", "http://localhost:3000", "http://127.0.0.1:5173"])
+CORS(app, resources={r"/*": {"origins": "*"}})
 
 # Initialize DB and blockchain on startup
 init_db()
